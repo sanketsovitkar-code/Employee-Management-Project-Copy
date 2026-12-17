@@ -1,0 +1,27 @@
+trigger:
+- main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+
+- script: echo "Welcome to Azure DevOps"
+  displayName: 'First Pipeline'
+
+- script: |
+    echo "Checking Employee Management Project"
+    ls -la
+  displayName: 'Check Project Files'
+
+- script: |
+    test -f index.html
+    echo "Employee website file found successfully!"
+  displayName: 'Validate HTML File'
+
+- task: PublishPipelineArtifact@1
+  inputs:
+    targetPath: '$(Build.SourcesDirectory)'
+    artifact: 'EmployeeWebsite'
+    publishLocation: 'pipeline'
+  displayName: 'Publish Website Artifact'
